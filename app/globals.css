@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Enable class-based dark mode (toggled by adding `.dark` to <html>). */
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
+  /* Brand palette — deep navy, teal, soft green */
+  --color-navy: #0f2b46;
+  --color-navy-soft: #1c3d5a;
+  --color-teal: #0d9488;
+  --color-teal-soft: #5eead4;
+  --color-mint: #10b981;
+
+  /* Semantic surfaces & text — overridden in `.dark` below so utilities
+     like `bg-surface` / `text-ink` flip automatically. */
+  --color-canvas: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f5f9;
+  --color-line: #e8edf3;
+  --color-ink: #0f2b46;
+  --color-muted: #64748b;
+  --color-faint: #94a3b8;
+
+  /* Status colors */
+  --color-status-normal: #059669;
+  --color-status-normal-bg: #ecfdf5;
+  --color-status-watch: #b45309;
+  --color-status-watch-bg: #fffbeb;
+  --color-status-risk: #dc2626;
+  --color-status-risk-bg: #fef2f2;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Dark theme: re-map the semantic tokens. */
+.dark {
+  --color-canvas: #0b1220;
+  --color-surface: #111a2b;
+  --color-surface-2: #1b2740;
+  --color-line: #22304a;
+  --color-ink: #e8eef6;
+  --color-muted: #94a3b8;
+  --color-faint: #64748b;
+
+  --color-navy: #16243c;
+  --color-navy-soft: #1c2c46;
+  --color-teal: #14b8a6;
+
+  --color-status-normal: #34d399;
+  --color-status-normal-bg: #06281f;
+  --color-status-watch: #fbbf24;
+  --color-status-watch-bg: #362806;
+  --color-status-risk: #f87171;
+  --color-status-risk-bg: #371616;
+}
+
+:root {
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+}
+
+html {
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
